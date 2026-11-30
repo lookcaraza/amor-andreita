@@ -1,66 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title> Aviso de seguridad del sitio</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #fff;
-      color: #202124;
-      font-family: Arial, Helvetica, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 90px 22px 40px;
-    }
-    main { width: 100%; max-width: 600px; }
-    .mark {
-      width: 42px; height: 42px; border: 3px solid #d93025;
-      border-radius: 50%; display: grid; place-items: center;
-      color: #d93025; font-size: 27px; font-weight: 400;
-      margin-bottom: 28px;
-    }
-    h1 { font-size: 24px; line-height: 1.3; font-weight: 400; margin: 0 0 18px; }
-    p { font-size: 14px; line-height: 1.65; color: #5f6368; margin: 0 0 16px; }
-    .status {
-      margin: 28px 0; padding: 16px 18px; border: 1px solid #dadce0;
-      border-radius: 8px; background: #f8f9fa;
-    }
-    .status strong { display: block; font-size: 14px; margin-bottom: 6px; color: #202124; }
-    .status span { font-size: 13px; line-height: 1.5; color: #5f6368; }
-    .fine { font-size: 12px; color: #80868b; margin-top: 34px; }
-    @media (max-width: 480px) {
-      body { padding-top: 64px; }
-      h1 { font-size: 22px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c83226">
+<title>Aviso de seguridad | Look Caraza</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+  body{background:#c83226;color:#fff}
+  .page{width:min(100% - 48px,594px);margin:0 auto;padding:54px 0 60px}
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:39px}
+  .mark{width:66px;height:58px;display:grid;place-items:center;flex:0 0 auto}
+  .mark svg{width:66px;height:58px;display:block}
+  .brandname{font-size:18px;font-weight:700;letter-spacing:1.25px;line-height:1.1}
+  .brandtag{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;margin-top:5px;opacity:.88}
+  h1{font-size:23px;line-height:1.3;font-weight:400;margin:0 0 15px}
+  .copy{font-size:14px;line-height:1.72;margin:0 0 31px;max-width:590px}
+  .domain{font-weight:700;overflow-wrap:anywhere}
+  .notice{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.6;margin:0 0 48px}
+  .check{
+    appearance:none;-webkit-appearance:none;
+    width:16px;height:16px;flex:0 0 auto;margin:2px 0 0;
+    border:1px solid rgba(255,255,255,.98);border-radius:1px;
+    background:transparent;position:relative;display:inline-grid;place-content:center;
+  }
+  .check:checked::after{
+    content:"";width:5px;height:9px;margin-top:-2px;
+    border:solid #fff;border-width:0 1.8px 1.8px 0;
+    transform:rotate(45deg);
+  }
+  .bottom{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  details{font-size:13px}
+  summary{cursor:pointer;list-style:none;text-transform:uppercase;font-size:12px}
+  summary::-webkit-details-marker{display:none}
+  .detailsbody{margin-top:13px;max-width:430px;font-size:12px;line-height:1.6;color:#fff}
+  .button{display:inline-block;padding:12px 23px;border:0;border-radius:3px;background:#df554a;color:#fff;text-decoration:none;font:600 12px Arial,Helvetica,sans-serif;text-align:center;cursor:pointer}
+  .button:hover{background:#e3655b}
+  .button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .foot{margin-top:38px;font-size:11px;line-height:1.5;opacity:.85}
+  @media(max-width:520px){.page{width:calc(100% - 40px);padding-top:38px}.brand{margin-bottom:34px}.bottom{align-items:flex-start;flex-direction:column}.button{min-width:150px}.notice{margin-bottom:38px}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="mark" aria-hidden="true">!</div>
-    <h1>Este sitio no está disponible temporalmente</h1>
-    <p><strong>Sitio web:</strong> www.andreitanicole.website</p>
-    <p>
-      Se ha detectado un posible incidente de seguridad relacionado con un
-      ciberataque. Por precaución, el acceso al sitio se encuentra suspendido
-      mientras se revisa la situación y se trabaja para proteger a los visitantes.
-      Esta medida preventiva busca proteger tu privacidad y evitar que tus datos
-      personales puedan quedar expuestos.
-    </p>
-    <div class="status">
-      <strong>Acceso restringido por seguridad</strong>
-      <span>
-        No introduzcas contraseñas ni información personal en páginas o enlaces
-        relacionados con este sitio hasta que se confirme que es seguro volver a acceder.
-      </span>
+<main class="page">
+  <header class="brand" aria-label="">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 66 58" xmlns="http://www.w3.org/2000/svg">
+        <path d="M33 2 64 56H2L33 2Z" fill="#fff"/>
+        <path d="M33 18v17" stroke="#c83226" stroke-width="5" stroke-linecap="square"/>
+        <circle cx="33" cy="44" r="2.8" fill="#c83226"/>
+      </svg>
     </div>
-    <p>Inténtalo de nuevo más tarde.</p>
-    <p class="fine">La revisión de seguridad y la disponibilidad del sitio dependen de su administrador.</p>
-  </main>
+    <div>
+    </div>
+  </header>
+
+  <h1>Atención: acceso restringido temporalmente</h1>
+  <p class="copy">
+    El sitio <span class="domain">www.andreitanicole.website</span> se encuentra bajo
+    una revisión preventiva de seguridad. Para proteger tu privacidad y evitar
+    posibles riesgos, te recomendamos no ingresar información personal hasta
+    que la revisión haya finalizado.
+  </p>
+
+  <div class="notice">
+    <input class="check" type="checkbox" checked aria-label="Confirmación de aviso de seguridad" tabindex="-1">
+    <span>La medida busca proteger a los visitantes. No compartas contraseñas,
+    números de teléfono ni datos de pago mientras el sitio permanezca restringido.</span>
+  </div>
+
+  <div class="bottom">
+    <details>
+      <summary>Detalles</summary>
+      <div class="detailsbody">
+        <strong>Estado:</strong> revisión preventiva.<br>
+        <strong>Dominio:</strong> www.andreitanicole.website<br>
+        <strong>Acceso:</strong> temporalmente denegado.
+      </div>
+    </details>
+    <button class="button" type="button" onclick="goBackToSafety()">Back to safety</button>
+  </div>
+
+  <div class="foot">Aviso de seguridad publicado por Google.</div>
+</main>
+<script>
+  function goBackToSafety() {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.replace("https://www.google.com/");
+    }
+  }
+</script>
 </body>
 </html>
