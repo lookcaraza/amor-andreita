@@ -6318,29 +6318,6 @@ body.hm-section-visible main>.tab-content.active{
     .cb29-players-row, .cb29-result-grid { grid-template-columns: 1fr; }
   }
 </style>
-
-<style id="mobileClearScreenLandscapeStyles">
-@media (max-width:700px) and (pointer:coarse){
-  /* La escena decorativa permanece al fondo y nunca intercepta gestos ni clics. */
-  #xmasWinterVillage{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:0!important;pointer-events:none!important;}
-  #christmasAmbientLayer{z-index:1!important;pointer-events:none!important;}
-  #christmasLightsLayer{z-index:2!important;pointer-events:none!important;}
-  body>header,body>nav,body>main{position:relative!important;z-index:10!important;}
-  body.hm-section-visible main{position:relative!important;z-index:10!important;}
-  .xmas-lights-bottom{display:none!important;height:0!important;}
-  .xmas-lights-left,.xmas-lights-right{top:30px!important;bottom:0!important;width:18px!important;}
-  .xmas-lights-left,.xmas-lights-right{justify-content:space-around!important;}
-  body.mobile-clear-landscape{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;overscroll-behavior:none!important;background:#000!important;}
-  body.mobile-clear-landscape>header,body.mobile-clear-landscape>nav,body.mobile-clear-landscape>main,body.mobile-clear-landscape #hmTopbar,body.mobile-clear-landscape #hmCloseSection,body.mobile-clear-landscape #hmNav,body.mobile-clear-landscape #hmBackdrop{display:none!important;}
-  body.mobile-clear-landscape #xmasBackgroundVideo{position:fixed!important;z-index:2147483000!important;display:block!important;object-fit:contain!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;filter:none!important;opacity:1!important;background:#000!important;}
-  body.mobile-clear-landscape #exitClearScreenBtn{display:grid!important;place-items:center!important;z-index:2147483647!important;}
-  /* En orientación horizontal, el video ocupa todo el lienzo sin recortar. */
-  @media (orientation:landscape){body.mobile-clear-landscape #xmasBackgroundVideo{left:0!important;top:0!important;width:100vw!important;height:100dvh!important;transform:none!important;}}
-  /* Si iOS no permite bloquear orientación, se gira visualmente el video al entrar desde vertical. */
-  @media (orientation:portrait){body.mobile-clear-landscape #xmasBackgroundVideo{left:50%!important;top:50%!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)!important;}}
-}
-</style>
-
 </head>
 <body>
 <video id="xmasBackgroundVideo" autoplay muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1">
@@ -21728,8 +21705,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   ];
   const strands=[
     {name:'xmas-lights-top',desktop:84,mobile:48},
-    {name:'xmas-lights-left',desktop:21,mobile:48},
-    {name:'xmas-lights-right',desktop:21,mobile:48}
+    {name:'xmas-lights-left',desktop:21,mobile:13},
+    {name:'xmas-lights-right',desktop:21,mobile:13}
   ];
   const mobile=window.matchMedia('(max-width:700px)').matches;
   const allBulbs=[];
@@ -21878,46 +21855,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
-<script id="mobileClearScreenLandscapeFix">
-(function(){
-  'use strict';
-  let previousOrientation = null;
-  async function toggleClearScreen(activar) {
-    const mobile = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
-    const video = document.getElementById('xmasBackgroundVideo');
-    if (!mobile) {
-      document.body.classList.toggle('clear-screen-mode', !!activar);
-      return;
-    }
+<script>
+  function toggleClearScreen(activar) {
     if (activar) {
-      previousOrientation = screen.orientation && screen.orientation.type ? screen.orientation.type : null;
-      document.body.classList.add('clear-screen-mode','mobile-clear-landscape');
-      document.documentElement.classList.add('mobile-clear-landscape-root');
-      if (video) { video.muted = true; video.playsInline = true; try { await video.play(); } catch (_) {} }
-      try {
-        const root = document.documentElement;
-        if (!document.fullscreenElement && root.requestFullscreen) await root.requestFullscreen();
-        else if (!document.fullscreenElement && root.webkitRequestFullscreen) root.webkitRequestFullscreen();
-      } catch (_) {}
-      try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (_) {}
+      document.body.classList.add('clear-screen-mode');
     } else {
-      document.body.classList.remove('clear-screen-mode','mobile-clear-landscape');
-      document.documentElement.classList.remove('mobile-clear-landscape-root');
-      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
-      try { if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
-        else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (_) {}
-      if (video) { try { await video.play(); } catch (_) {} }
+      document.body.classList.remove('clear-screen-mode');
     }
   }
-  window.toggleClearScreen = toggleClearScreen;
-  document.addEventListener('fullscreenchange', function(){
-    if (!document.fullscreenElement && document.body.classList.contains('mobile-clear-landscape')) {
-      document.body.classList.remove('clear-screen-mode','mobile-clear-landscape');
-      document.documentElement.classList.remove('mobile-clear-landscape-root');
-      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
-    }
-  });
-})();
 </script>
 <script id="pb26Script">
 (function() {
