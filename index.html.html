@@ -5823,22 +5823,6 @@ body.hm-section-visible #songs-section .songs-add-card p{color:#fff0df!important
 .xmas-village-snowman .snowman-scarf{position:absolute;z-index:3;left:15%;bottom:50%;width:70%;height:8px;border-radius:6px;background:#c51d46;box-shadow:0 0 4px #ff718e}
 .xmas-village-snowman em{position:absolute;z-index:3;left:49%;bottom:18%;width:4px;height:4px;border-radius:50%;background:#526679;box-shadow:0 10px 0 #526679}
 @media(max-width:700px){#xmasWinterVillage{height:clamp(130px,22vh,190px)}.xmas-village-house{bottom:16px}.xmas-village-house.house-two{left:19%}.xmas-village-house.house-three{right:18%}.village-tree-two{left:28%}.village-tree-three{left:69%}.village-tree-five{right:28%}.xmas-village-snowman{right:43%}.cane-two{left:55%}}
-@media(max-width:700px){
-  /* Aldea proporcionada: casas grandes y legibles, sin escalas que las aplasten. */
-  #xmasWinterVillage{height:clamp(190px,30dvh,260px)!important;}
-  .xmas-village-house{width:clamp(104px,24vw,154px)!important;height:clamp(100px,18dvh,145px)!important;bottom:18px!important;}
-  .xmas-village-house.house-one{left:1%!important;transform:none!important;}
-  .xmas-village-house.house-two{left:25%!important;transform:scale(.88)!important;transform-origin:bottom center!important;}
-  .xmas-village-house.house-three{right:25%!important;transform:scale(.88)!important;transform-origin:bottom center!important;}
-  .xmas-village-house.house-four{right:1%!important;transform:none!important;}
-  .xmas-village-tree{height:clamp(88px,16dvh,132px)!important;width:clamp(40px,10vw,64px)!important;bottom:17px!important;}
-  .village-tree-one{left:15%!important;transform:none!important;}
-  .village-tree-two{left:36%!important;transform:scale(.82)!important;}
-  .village-tree-three{left:62%!important;transform:scale(.82)!important;}
-  .village-tree-four{right:13%!important;transform:none!important;}
-  .village-tree-five{right:34%!important;transform:scale(.78)!important;}
-  .xmas-village-snowbank{height:54px!important;}
-}
 @media(prefers-reduced-motion:reduce){.xmas-house-garland:after,.xmas-house-window,.v-tree-lamp{animation:none!important;opacity:1!important}}
 </style>
 
@@ -5880,70 +5864,6 @@ body.hm-section-visible main>.tab-content.active{
 #christmasAmbientLayer{pointer-events:none!important}
 #christmasLightsLayer{pointer-events:none!important}
 #hmTopbar,#hmCloseSection{z-index:1304!important}
-</style>
-<style id="mobileVideoAndChristmasPolish">
-/* Solo teléfonos: video principal más visible y un duplicado ambiental a pantalla completa. */
-@media (max-width:700px) and (hover:none) and (pointer:coarse){
-  #xmasBackgroundVideo{
-    position:fixed!important;left:0!important;right:0!important;top:50%!important;bottom:auto!important;
-    width:100vw!important;height:clamp(340px,58dvh,560px)!important;max-height:66dvh!important;
-    object-fit:cover!important;object-position:center center!important;
-    z-index:-1!important;opacity:1!important;filter:brightness(.9) saturate(1.06)!important;
-    transform:translate3d(0,-50%,0)!important;
-    border:0!important;border-radius:0!important;
-  }
-  #xmasBackgroundVideoMobileBlur{
-    position:fixed!important;inset:-7%!important;width:114vw!important;height:114dvh!important;
-    object-fit:cover!important;object-position:center center!important;display:block!important;
-    z-index:-2!important;opacity:.58!important;filter:blur(23px) brightness(.62) saturate(1.18)!important;
-    transform:scale(1.08)!important;pointer-events:none!important;border:0!important;
-  }
-  body{background:#260713!important;}
-  /* Decoración navideña al fondo: nunca tapa tarjetas, textos ni controles. */
-  #christmasAmbientLayer,#christmasLightsLayer{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;pointer-events:none!important;}
-  #christmasAmbientLayer{z-index:1!important;}
-  #christmasLightsLayer{z-index:2!important;}
-  #xmasWinterVillage{position:fixed!important;z-index:0!important;left:0!important;right:0!important;bottom:0!important;height:clamp(190px,30dvh,260px)!important;overflow:hidden!important;}
-  body>header,body>nav,body>main{position:relative!important;z-index:10!important;}
-  body.hm-section-visible main{position:relative!important;z-index:10!important;}
-  .xmas-lights-top{height:27px!important;padding-left:8px!important;padding-right:66px!important;}
-  .xmas-lights-bottom{display:none!important;height:0!important;}
-  .xmas-lights-left,.xmas-lights-right{top:28px!important;bottom:0!important;width:13px!important;}
-  .xmas-global-bulb{width:8px!important;height:12px!important;margin-top:7px!important;}
-  .xmas-lights-bottom .xmas-global-bulb{display:none!important;}
-  .xmas-global-bulb.is-on{box-shadow:0 0 7px 2px var(--xmas-bulb),0 0 14px 3px var(--xmas-bulb)!important;}
-  #hmTopbar{z-index:1304!important;}
-  #hmCloseSection{z-index:1305!important;}
-}
-@media (max-width:700px) and (hover:none) and (pointer:coarse) and (max-height:700px){
-  #xmasBackgroundVideo{height:52dvh!important;max-height:60dvh!important;}
-}
-</style>
-<style id="androidPerformanceOnly">
-/* Android: reduce GPU compositing and decorative animation cost without touching game layouts or logic. */
-html.android-performance-mode #xmasBackgroundVideoMobileBlur{
-  filter:blur(10px) brightness(.58) saturate(1.08)!important;
-  opacity:.42!important;
-  transform:none!important;
-  will-change:auto!important;
-}
-html.android-performance-mode #xmasBackgroundVideo{
-  filter:brightness(.9) saturate(1.04)!important;
-  will-change:auto!important;
-}
-html.android-performance-mode .xmas-snow-dot{
-  box-shadow:0 0 3px rgba(220,242,255,.38)!important;
-  will-change:auto!important;
-}
-html.android-performance-mode .xmas-global-bulb.is-on{
-  box-shadow:0 0 4px 1px var(--xmas-bulb)!important;
-}
-html.android-performance-mode .xmas-global-bulb.is-dim{
-  box-shadow:none!important;
-}
-@media (max-width:700px) and (hover:none) and (pointer:coarse){
-  html.android-performance-mode #xmasBackgroundVideoMobileBlur{inset:-3%!important;width:106vw!important;height:106dvh!important;}
-}
 </style>
 <style id="unifiedWineThemeMinigames">
   /* Fondo vino y borde dorado para todas las salas y tarjetas de minijuegos */
@@ -6398,66 +6318,34 @@ html.android-performance-mode .xmas-global-bulb.is-dim{
     .cb29-players-row, .cb29-result-grid { grid-template-columns: 1fr; }
   }
 </style>
-<style id="mobileDecorLayerFinalOrder">
-@media (max-width:700px) and (hover:none) and (pointer:coarse){
-  #xmasWinterVillage,#christmasAmbientLayer{pointer-events:none!important;}
-  #xmasWinterVillage{z-index:0!important;}
-  #christmasAmbientLayer{z-index:1!important;}
-  #christmasLightsLayer{z-index:2!important;}
-  body>header,body>nav,body>main{z-index:10!important;}
+
+<style id="mobileClearScreenLandscapeStyles">
+@media (max-width:700px) and (pointer:coarse){
+  /* La escena decorativa permanece al fondo y nunca intercepta gestos ni clics. */
+  #xmasWinterVillage{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:0!important;pointer-events:none!important;}
+  #christmasAmbientLayer{z-index:1!important;pointer-events:none!important;}
+  #christmasLightsLayer{z-index:2!important;pointer-events:none!important;}
+  body>header,body>nav,body>main{position:relative!important;z-index:10!important;}
+  body.hm-section-visible main{position:relative!important;z-index:10!important;}
+  .xmas-lights-bottom{display:none!important;height:0!important;}
+  .xmas-lights-left,.xmas-lights-right{top:30px!important;bottom:0!important;width:18px!important;}
+  .xmas-lights-left,.xmas-lights-right{justify-content:space-around!important;}
+  body.mobile-clear-landscape{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;overscroll-behavior:none!important;background:#000!important;}
+  body.mobile-clear-landscape>header,body.mobile-clear-landscape>nav,body.mobile-clear-landscape>main,body.mobile-clear-landscape #hmTopbar,body.mobile-clear-landscape #hmCloseSection,body.mobile-clear-landscape #hmNav,body.mobile-clear-landscape #hmBackdrop{display:none!important;}
+  body.mobile-clear-landscape #xmasBackgroundVideo{position:fixed!important;z-index:2147483000!important;display:block!important;object-fit:contain!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;filter:none!important;opacity:1!important;background:#000!important;}
+  body.mobile-clear-landscape #exitClearScreenBtn{display:grid!important;place-items:center!important;z-index:2147483647!important;}
+  /* En orientación horizontal, el video ocupa todo el lienzo sin recortar. */
+  @media (orientation:landscape){body.mobile-clear-landscape #xmasBackgroundVideo{left:0!important;top:0!important;width:100vw!important;height:100dvh!important;transform:none!important;}}
+  /* Si iOS no permite bloquear orientación, se gira visualmente el video al entrar desde vertical. */
+  @media (orientation:portrait){body.mobile-clear-landscape #xmasBackgroundVideo{left:50%!important;top:50%!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)!important;}}
 }
 </style>
+
 </head>
 <body>
 <video id="xmasBackgroundVideo" autoplay muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1">
   <source src="https://res.cloudinary.com/r893yslz/video/upload/v1797522820/VID_20261217_090927.mp4" type="video/mp4">
 </video>
-<video id="xmasBackgroundVideoMobileBlur" autoplay muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-<script id="mobileVideoDuplicateSync">
-(function(){
-  'use strict';
-  const mobile=window.matchMedia('(max-width:700px) and (hover:none) and (pointer:coarse)');
-  const isAndroid=/Android/i.test(navigator.userAgent);
-  if(isAndroid)document.documentElement.classList.add('android-performance-mode');
-  if(!mobile.matches)return;
-  const main=document.getElementById('xmasBackgroundVideo');
-  const blur=document.getElementById('xmasBackgroundVideoMobileBlur');
-  if(!main||!blur)return;
-  blur.muted=true;blur.defaultMuted=true;blur.volume=0;blur.loop=true;
-  blur.playsInline=true;blur.setAttribute('muted','');blur.setAttribute('playsinline','');
-  const source=main.querySelector('source');
-  const src=(main.currentSrc)||(source&&source.src)||main.src;
-  if(src)blur.src=src;
-  const syncTime=()=>{
-    if(!Number.isFinite(main.currentTime))return;
-    if(Math.abs(blur.currentTime-main.currentTime)>.35){
-      try{blur.currentTime=main.currentTime;}catch(_e){}
-    }
-  };
-  const syncPlayback=()=>{
-    syncTime();
-    if(!document.hidden&&!main.paused){const p=blur.play();if(p&&p.catch)p.catch(()=>{});}
-    else blur.pause();
-  };
-  main.addEventListener('loadedmetadata',syncPlayback);
-  main.addEventListener('play',syncPlayback);
-  main.addEventListener('pause',()=>blur.pause());
-  main.addEventListener('seeking',syncTime);
-  main.addEventListener('seeked',syncTime);
-  main.addEventListener('timeupdate',syncTime);
-  blur.addEventListener('loadedmetadata',syncPlayback);
-  document.addEventListener('visibilitychange',syncPlayback);
-  if(main.readyState>=1)syncPlayback();
-  else main.addEventListener('loadeddata',syncPlayback,{once:true});
-  let alignmentTimer=null;
-  const startAlignment=()=>{if(alignmentTimer===null)alignmentTimer=window.setInterval(()=>{if(!document.hidden&&!main.paused)syncTime();},1200);};
-  const stopAlignment=()=>{if(alignmentTimer!==null){clearInterval(alignmentTimer);alignmentTimer=null;}};
-  main.addEventListener('play',startAlignment);
-  main.addEventListener('pause',stopAlignment);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAlignment();else if(!main.paused)startAlignment();});
-  if(!main.paused)startAlignment();
-})();
-</script>
 
 <div id="hmBackdrop" aria-hidden="true"></div>
 <div id="hmTopbar">
@@ -6492,7 +6380,7 @@ html.android-performance-mode .xmas-global-bulb.is-dim{
   <iframe id="sc-widget" 
           src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/chapins-che/whatsapp-audio-2026-08-06-at&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false" 
           width="100%" 
-          height="210" 
+          height="166" 
           scrolling="no" 
           frameborder="no" 
           allow="autoplay" 
@@ -21756,8 +21644,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const rand=(a,b)=>Math.random()*(b-a)+a;
 
   // Copos redondos, visibles y de tamaño medio-grande; se regeneran en bucle.
-  const androidLowPower = /Android/i.test(navigator.userAgent);
-  const snowCount = androidLowPower ? (window.innerWidth < 600 ? 38 : 70) : (window.innerWidth < 600 ? 112 : 180);
+  const snowCount = window.innerWidth < 600 ? 112 : 180;
   function addSnow(target,count){
     if(!target) return;
     for(let i=0;i<count;i++){
@@ -21840,13 +21727,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     {name:'orange',value:'#ff7a1a'},{name:'purple',value:'#9b72ff'}
   ];
   const strands=[
-    {name:'xmas-lights-top',desktop:84,mobile:48,android:48},
-    {name:'xmas-lights-left',desktop:21,mobile:14,android:14},
-    {name:'xmas-lights-right',desktop:21,mobile:14,android:14},
-    {name:'xmas-lights-bottom',desktop:0,mobile:0,android:0}
+    {name:'xmas-lights-top',desktop:84,mobile:48},
+    {name:'xmas-lights-left',desktop:21,mobile:48},
+    {name:'xmas-lights-right',desktop:21,mobile:48}
   ];
   const mobile=window.matchMedia('(max-width:700px)').matches;
-  const androidLowPower=/Android/i.test(navigator.userAgent);
   const allBulbs=[];
   let bulbSequence=0;
 
@@ -21856,8 +21741,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     strands.forEach((spec,side)=>{
       const strand=document.createElement('div');
       strand.className='xmas-light-strand '+spec.name;
-      const count=androidLowPower&&mobile?spec.android:(mobile?spec.mobile:spec.desktop);
-      if(count<=0)return;
+      const count=mobile?spec.mobile:spec.desktop;
       for(let i=0;i<count;i++){
         const bulb=document.createElement('i');
         const colorIndex=(i*5+side*3+Math.floor(i/4))%colors.length;
@@ -21970,8 +21854,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     ticks=0;
     if(stepTimer) clearInterval(stepTimer);
     applyPattern();
-    const androidSlowdown=/Android/i.test(navigator.userAgent)?2:1;
-    stepTimer=setInterval(applyPattern,patterns[patternIndex].step*androidSlowdown);
+    stepTimer=setInterval(applyPattern,patterns[patternIndex].step);
   }
   startPattern(0);
   // Cambia al siguiente ritmo cada 7 segundos. Se conservan los 15 originales y los 30 adicionales.
@@ -21995,14 +21878,46 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
-<script>
-  function toggleClearScreen(activar) {
+<script id="mobileClearScreenLandscapeFix">
+(function(){
+  'use strict';
+  let previousOrientation = null;
+  async function toggleClearScreen(activar) {
+    const mobile = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+    const video = document.getElementById('xmasBackgroundVideo');
+    if (!mobile) {
+      document.body.classList.toggle('clear-screen-mode', !!activar);
+      return;
+    }
     if (activar) {
-      document.body.classList.add('clear-screen-mode');
+      previousOrientation = screen.orientation && screen.orientation.type ? screen.orientation.type : null;
+      document.body.classList.add('clear-screen-mode','mobile-clear-landscape');
+      document.documentElement.classList.add('mobile-clear-landscape-root');
+      if (video) { video.muted = true; video.playsInline = true; try { await video.play(); } catch (_) {} }
+      try {
+        const root = document.documentElement;
+        if (!document.fullscreenElement && root.requestFullscreen) await root.requestFullscreen();
+        else if (!document.fullscreenElement && root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+      } catch (_) {}
+      try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (_) {}
     } else {
-      document.body.classList.remove('clear-screen-mode');
+      document.body.classList.remove('clear-screen-mode','mobile-clear-landscape');
+      document.documentElement.classList.remove('mobile-clear-landscape-root');
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
+      try { if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (_) {}
+      if (video) { try { await video.play(); } catch (_) {} }
     }
   }
+  window.toggleClearScreen = toggleClearScreen;
+  document.addEventListener('fullscreenchange', function(){
+    if (!document.fullscreenElement && document.body.classList.contains('mobile-clear-landscape')) {
+      document.body.classList.remove('clear-screen-mode','mobile-clear-landscape');
+      document.documentElement.classList.remove('mobile-clear-landscape-root');
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
+    }
+  });
+})();
 </script>
 <script id="pb26Script">
 (function() {
